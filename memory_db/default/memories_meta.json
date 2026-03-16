@@ -1,0 +1,344 @@
+{
+  "65cb974806762398": {
+    "id": "65cb974806762398",
+    "content": "用户使用了应用: QQ",
+    "memory_type": "app_usage",
+    "created_at": "2026-01-30T12:32:16.791617",
+    "last_accessed": "2026-01-30T12:38:43.933140",
+    "access_count": 4,
+    "importance": 0.44999999999999996,
+    "metadata": {
+      "app_name": "QQ",
+      "timestamp": "2026-01-30T12:32:16.791617"
+    }
+  },
+  "00c214f30c624ccb": {
+    "id": "00c214f30c624ccb",
+    "content": "任务: 打开QQ给二十七杯酒发一个你好 | 结果: 任务完成！我已经成功打开QQ并给\"二十七杯酒\"发送了\"你好\"消息。从聊天记录中可以看到，消息已经成功发送并显示在聊天窗口中（蓝色气泡）。 | 成功",
+    "memory_type": "task_history",
+    "created_at": "2026-01-30T12:33:33.420565",
+    "last_accessed": "2026-03-16T14:43:32.634271",
+    "access_count": 40,
+    "importance": 1.0,
+    "metadata": {
+      "task": "打开QQ给二十七杯酒发一个你好",
+      "result": "任务完成！我已经成功打开QQ并给\"二十七杯酒\"发送了\"你好\"消息。从聊天记录中可以看到，消息已经成功发送并显示在聊天窗口中（蓝色气泡）。",
+      "success": true,
+      "duration": 87.944708,
+      "steps": 11,
+      "apps_used": [
+        "system home",
+        "qq"
+      ],
+      "contacts_mentioned": []
+    }
+  },
+  "bee83add749ac01a": {
+    "id": "bee83add749ac01a",
+    "content": "任务执行流程: 打开QQ给二十七杯酒发一个你好 使用了 System Home → QQ",
+    "memory_type": "task_pattern",
+    "created_at": "2026-01-30T12:33:33.422550",
+    "last_accessed": "2026-03-16T14:43:32.634271",
+    "access_count": 40,
+    "importance": 1.0,
+    "metadata": {
+      "task_type": "communication",
+      "apps_flow": [
+        "System Home",
+        "QQ"
+      ],
+      "task_summary": "打开QQ给二十七杯酒发一个你好"
+    }
+  },
+  "43344faf0a105e7e": {
+    "id": "43344faf0a105e7e",
+    "content": "用户使用了应用: QQ",
+    "memory_type": "app_usage",
+    "created_at": "2026-01-30T12:38:56.067826",
+    "last_accessed": "2026-01-30T12:38:56.067826",
+    "access_count": 1,
+    "importance": 0.3,
+    "metadata": {
+      "app_name": "QQ",
+      "timestamp": "2026-01-30T12:38:56.067826"
+    }
+  },
+  "9768399e1571eb23": {
+    "id": "9768399e1571eb23",
+    "content": "任务: 给二十七杯酒发一个你好 | 结果: 任务完成！我已经成功给\"二十七杯酒\"发送了\"你好\"消息。从聊天记录中可以看到，最新的\"你好\"消息已经显示在聊天窗口中（蓝色气泡，时间戳12:40），消息发送成功。 | 成功",
+    "memory_type": "task_history",
+    "created_at": "2026-01-30T12:39:36.048021",
+    "last_accessed": "2026-03-16T14:43:32.634271",
+    "access_count": 37,
+    "importance": 1.0,
+    "metadata": {
+      "task": "给二十七杯酒发一个你好",
+      "result": "任务完成！我已经成功给\"二十七杯酒\"发送了\"你好\"消息。从聊天记录中可以看到，最新的\"你好\"消息已经显示在聊天窗口中（蓝色气泡，时间戳12:40），消息发送成功。",
+      "success": true,
+      "duration": 53.596617,
+      "steps": 7,
+      "apps_used": [
+        "system home",
+        "qq"
+      ],
+      "contacts_mentioned": []
+    }
+  },
+  "5dabad0ef3e11db2": {
+    "id": "5dabad0ef3e11db2",
+    "content": "任务执行流程: 给二十七杯酒发一个你好 使用了 System Home → QQ",
+    "memory_type": "task_pattern",
+    "created_at": "2026-01-30T12:39:36.052019",
+    "last_accessed": "2026-03-16T14:30:13.465435",
+    "access_count": 6,
+    "importance": 0.6500000000000001,
+    "metadata": {
+      "task_type": "general",
+      "apps_flow": [
+        "System Home",
+        "QQ"
+      ],
+      "task_summary": "给二十七杯酒发一个你好"
+    }
+  },
+  "f9be377712859308": {
+    "id": "f9be377712859308",
+    "content": "用户使用了应用: QQ",
+    "memory_type": "app_usage",
+    "created_at": "2026-01-30T12:51:22.769230",
+    "last_accessed": "2026-01-30T13:11:17.879221",
+    "access_count": 10,
+    "importance": 0.7500000000000001,
+    "metadata": {
+      "app_name": "美团",
+      "timestamp": "2026-01-30T13:11:17.879221"
+    }
+  },
+  "ceca40bd16ec87ef": {
+    "id": "ceca40bd16ec87ef",
+    "content": "用户偏好 (general): 常用的外卖平台是美团",
+    "memory_type": "user_preference",
+    "created_at": "2026-01-30T12:52:00.270878",
+    "last_accessed": "2026-03-16T14:43:32.634271",
+    "access_count": 35,
+    "importance": 1.0,
+    "metadata": {
+      "category": "general",
+      "raw_preference": "常用的外卖平台是美团，喜欢的外卖是麻辣烫"
+    }
+  },
+  "47c743d19a001070": {
+    "id": "47c743d19a001070",
+    "content": "任务: 给二十七杯酒发一个收到 | 结果: 任务完成！我已经成功给\"二十七杯酒\"发送了\"收到\"的消息。消息已经显示在聊天记录中，时间戳为12:54。 | 成功",
+    "memory_type": "task_history",
+    "created_at": "2026-01-30T12:52:51.929782",
+    "last_accessed": "2026-01-30T12:52:51.929782",
+    "access_count": 1,
+    "importance": 0.6,
+    "metadata": {
+      "task": "给二十七杯酒发一个收到",
+      "result": "任务完成！我已经成功给\"二十七杯酒\"发送了\"收到\"的消息。消息已经显示在聊天记录中，时间戳为12:54。",
+      "success": true,
+      "duration": 96.294368,
+      "steps": 9,
+      "apps_used": [
+        "qq"
+      ],
+      "contacts_mentioned": []
+    }
+  },
+  "58659b4ca26f2852": {
+    "id": "58659b4ca26f2852",
+    "content": "联系人应用绑定: 二十七杯酒 → QQ",
+    "memory_type": "contact_app_binding",
+    "created_at": "2026-01-30T12:52:51.956326",
+    "last_accessed": "2026-03-16T14:44:23.929842",
+    "access_count": 5,
+    "importance": 0.75,
+    "metadata": {
+      "contact": "二十七杯酒",
+      "app": "QQ",
+      "binding_key": "二十七杯酒_qq",
+      "use_count": 5
+    }
+  },
+  "d31bcc295fd96c6d": {
+    "id": "d31bcc295fd96c6d",
+    "content": "任务: 帮我点个外卖 | 结果: do(action=\"Take_over\", message=\"检测到滑块验证码（\"请依次点击下图图标\"），这需要您手动完成。请您自己点击正确的图标来通过验证，然后我可以继续帮您点外卖。\") | 成功",
+    "memory_type": "task_history",
+    "created_at": "2026-01-30T12:57:56.327262",
+    "last_accessed": "2026-03-16T14:43:32.634271",
+    "access_count": 31,
+    "importance": 1.0,
+    "metadata": {
+      "task": "帮我点个外卖",
+      "result": "do(action=\"Take_over\", message=\"检测到滑块验证码（\"请依次点击下图图标\"），这需要您手动完成。请您自己点击正确的图标来通过验证，然后我可以继续帮您点外卖。\")",
+      "success": true,
+      "duration": 94.315368,
+      "steps": 12,
+      "apps_used": [
+        "美团",
+        "system home"
+      ],
+      "contacts_mentioned": []
+    }
+  },
+  "2f0e5d3596712ad7": {
+    "id": "2f0e5d3596712ad7",
+    "content": "任务执行流程: 帮我点个外卖 使用了 System Home → 美团 → System Home → 美团 → System Home",
+    "memory_type": "task_pattern",
+    "created_at": "2026-01-30T12:57:56.336110",
+    "last_accessed": "2026-03-16T14:30:13.465435",
+    "access_count": 28,
+    "importance": 1.0,
+    "metadata": {
+      "task_type": "food_delivery",
+      "apps_flow": [
+        "System Home",
+        "美团",
+        "System Home",
+        "美团",
+        "System Home",
+        "美团"
+      ],
+      "task_summary": "帮我点个外卖"
+    }
+  },
+  "787a2185d9ad1554": {
+    "id": "787a2185d9ad1554",
+    "content": "用户使用了应用: QQ",
+    "memory_type": "app_usage",
+    "created_at": "2026-03-16T14:14:30.189503",
+    "last_accessed": "2026-03-16T14:17:46.669572",
+    "access_count": 3,
+    "importance": 0.39999999999999997,
+    "metadata": {
+      "app_name": "QQ",
+      "timestamp": "2026-03-16T14:17:46.669572"
+    }
+  },
+  "5c463600735a09c0": {
+    "id": "5c463600735a09c0",
+    "content": "任务: 打开QQ给二十七杯酒发一个你好 | 结果: 任务成功完成 | 成功",
+    "memory_type": "task_history",
+    "created_at": "2026-03-16T14:15:04.997457",
+    "last_accessed": "2026-03-16T14:43:32.634271",
+    "access_count": 8,
+    "importance": 0.9500000000000003,
+    "metadata": {
+      "task": "打开QQ给二十七杯酒发一个你好",
+      "result": "任务成功完成",
+      "success": true,
+      "duration": 46.987704,
+      "steps": 6,
+      "apps_used": [
+        "system home",
+        "qq"
+      ],
+      "contacts_mentioned": []
+    }
+  },
+  "18f880460074617d": {
+    "id": "18f880460074617d",
+    "content": "任务执行流程: 打开QQ给二十七杯酒发一个你好 使用了 System Home → QQ",
+    "memory_type": "task_pattern",
+    "created_at": "2026-03-16T14:15:05.008615",
+    "last_accessed": "2026-03-16T14:18:19.904316",
+    "access_count": 4,
+    "importance": 0.55,
+    "metadata": {
+      "task_type": "communication",
+      "apps_flow": [
+        "System Home",
+        "QQ"
+      ],
+      "task_summary": "打开QQ给二十七杯酒发一个你好"
+    }
+  },
+  "4d9a556015b39629": {
+    "id": "4d9a556015b39629",
+    "content": "联系人: 二十七杯酒",
+    "memory_type": "contact",
+    "created_at": "2026-03-16T14:15:54.917510",
+    "last_accessed": "2026-03-16T14:17:32.911513",
+    "access_count": 2,
+    "importance": 0.55,
+    "metadata": {
+      "name": "二十七杯酒",
+      "source": "auto_extract",
+      "context": "从任务执行中识别: 用户想要给二十七杯酒发送“你好”，但当前屏幕上没有找到与之相关的应用或功能。因此，我需要打开一个可能"
+    }
+  },
+  "fee906084e53e542": {
+    "id": "fee906084e53e542",
+    "content": "用户使用了应用: QQ",
+    "memory_type": "app_usage",
+    "created_at": "2026-03-16T14:30:25.362827",
+    "last_accessed": "2026-03-16T14:43:49.543051",
+    "access_count": 2,
+    "importance": 0.35,
+    "metadata": {
+      "app_name": "QQ",
+      "timestamp": "2026-03-16T14:43:49.541610"
+    }
+  },
+  "355cb0359e25606d": {
+    "id": "355cb0359e25606d",
+    "content": "任务: 给二十七杯酒发一个再见 | 结果: 任务成功完成 | 成功",
+    "memory_type": "task_history",
+    "created_at": "2026-03-16T14:30:58.842276",
+    "last_accessed": "2026-03-16T14:43:32.634271",
+    "access_count": 3,
+    "importance": 0.7000000000000001,
+    "metadata": {
+      "task": "给二十七杯酒发一个再见",
+      "result": "任务成功完成",
+      "success": true,
+      "duration": 48.002726,
+      "steps": 6,
+      "apps_used": [
+        "system home",
+        "qq"
+      ],
+      "contacts_mentioned": []
+    }
+  },
+  "1d0ba89c7b8b7f6c": {
+    "id": "1d0ba89c7b8b7f6c",
+    "content": "任务执行流程: 给二十七杯酒发一个再见 使用了 System Home → QQ",
+    "memory_type": "task_pattern",
+    "created_at": "2026-03-16T14:30:58.855148",
+    "last_accessed": "2026-03-16T14:44:23.929842",
+    "access_count": 4,
+    "importance": 0.55,
+    "metadata": {
+      "task_type": "general",
+      "apps_flow": [
+        "System Home",
+        "QQ"
+      ],
+      "task_summary": "给二十七杯酒发一个天才"
+    }
+  },
+  "565b98500a3cb756": {
+    "id": "565b98500a3cb756",
+    "content": "任务: 给二十七杯酒发一个天才 | 结果: 回答: task finished | 成功",
+    "memory_type": "task_history",
+    "created_at": "2026-03-16T14:44:23.921548",
+    "last_accessed": "2026-03-16T14:44:23.921548",
+    "access_count": 1,
+    "importance": 0.6,
+    "metadata": {
+      "task": "给二十七杯酒发一个天才",
+      "result": "回答: task finished",
+      "success": true,
+      "duration": 53.2013,
+      "steps": 6,
+      "apps_used": [
+        "system home",
+        "qq"
+      ],
+      "contacts_mentioned": []
+    }
+  }
+}

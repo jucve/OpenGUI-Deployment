@@ -1,0 +1,83 @@
+{
+  "6823a6553c66da44": {
+    "id": "6823a6553c66da44",
+    "content": "用户偏好 (ui): 喜欢使用深色模式",
+    "memory_type": "user_preference",
+    "created_at": "2026-01-29T23:42:19.204938",
+    "last_accessed": "2026-01-29T23:42:19.204938",
+    "access_count": 1,
+    "importance": 0.6,
+    "metadata": {
+      "category": "ui",
+      "raw_preference": "喜欢使用深色模式"
+    }
+  },
+  "d0b6990d4bf5d159": {
+    "id": "d0b6990d4bf5d159",
+    "content": "用户偏好 (app): 常用外卖平台是美团",
+    "memory_type": "user_preference",
+    "created_at": "2026-01-29T23:42:19.216425",
+    "last_accessed": "2026-01-29T23:42:19.277100",
+    "access_count": 3,
+    "importance": 0.7000000000000001,
+    "metadata": {
+      "category": "app",
+      "raw_preference": "常用外卖平台是美团"
+    }
+  },
+  "90355e5a21c99554": {
+    "id": "90355e5a21c99554",
+    "content": "用户偏好 (habit): 喜欢在晚上 8 点后点外卖",
+    "memory_type": "user_preference",
+    "created_at": "2026-01-29T23:42:19.219500",
+    "last_accessed": "2026-01-29T23:42:19.277100",
+    "access_count": 3,
+    "importance": 0.7000000000000001,
+    "metadata": {
+      "category": "habit",
+      "raw_preference": "喜欢在晚上 8 点后点外卖"
+    }
+  },
+  "2798a3f5b56c6e3f": {
+    "id": "2798a3f5b56c6e3f",
+    "content": "联系人: 张三发消息说明天一起吃饭",
+    "memory_type": "contact",
+    "created_at": "2026-01-29T23:42:19.239062",
+    "last_accessed": "2026-01-29T23:42:19.277100",
+    "access_count": 2,
+    "importance": 0.55,
+    "metadata": {
+      "name": "张三发消息说明天一起吃饭",
+      "last_context": "打开微信，给张三发消息说明天一起吃饭",
+      "interaction_count": 1
+    }
+  },
+  "81e33148f47bb206": {
+    "id": "81e33148f47bb206",
+    "content": "用户常用应用: 微信",
+    "memory_type": "app_usage",
+    "created_at": "2026-01-29T23:42:19.262568",
+    "last_accessed": "2026-01-29T23:42:19.277100",
+    "access_count": 2,
+    "importance": 0.45,
+    "metadata": {
+      "app_name": "微信",
+      "context": "打开微信，给张三发消息说明天一起吃饭"
+    }
+  },
+  "c637575c6f7cd3f0": {
+    "id": "c637575c6f7cd3f0",
+    "content": "任务: 打开微信，给张三发消息说明天一起吃饭 | 结果: 消息已发送给张三",
+    "memory_type": "task_history",
+    "created_at": "2026-01-29T23:42:19.268640",
+    "last_accessed": "2026-01-29T23:42:19.277100",
+    "access_count": 3,
+    "importance": 0.7000000000000001,
+    "metadata": {
+      "task": "打开微信，给张三发消息说明天一起吃饭",
+      "result": "消息已发送给张三",
+      "duration": 0.037238,
+      "steps": 2
+    }
+  }
+}

@@ -1,0 +1,383 @@
+"""Main PhoneAgent class for orchestrating phone automation."""
+
+import json
+import traceback
+from dataclasses import dataclass, field
+from typing import Any, Callable
+
+from phone_agent.actions import ActionHandler
+from phone_agent.actions.handler import do, finish, parse_action
+from phone_agent.config import get_messages, get_system_prompt
+from phone_agent.device_factory import get_device_factory
+from phone_agent.model import ModelClient, ModelConfig
+from phone_agent.model.client import MessageBuilder
+
+
+@dataclass
+class AgentConfig:
+    """Configuration for the PhoneAgent."""
+
+    max_steps: int = 100
+    device_id: str | None = None
+    lang: str = "cn"
+    system_prompt: str | None = None
+    verbose: bool = True
+    # Memory configuration
+    enable_memory: bool = True
+    memory_dir: str = "memory_db"
+    user_id: str = "default"
+
+    def __post_init__(self):
+        if self.system_prompt is None:
+            self.system_prompt = get_system_prompt(self.lang)
+
+
+@dataclass
+class StepResult:
+    """Result of a single agent step."""
+
+    success: bool
+    finished: bool
+    action: dict[str, Any] | None
+    thinking: str
+    message: str | None = None
+
+
+class PhoneAgent:
+    """
+    AI-powered agent for automating Android phone interactions.
+
+    The agent uses a vision-language model to understand screen content
+    and decide on actions to complete user tasks.
+
+    Now with personalized memory support for learning user preferences
+    and providing more intelligent assistance.
+
+    Args:
+        model_config: Configuration for the AI model.
+        agent_config: Configuration for the agent behavior.
+        confirmation_callback: Optional callback for sensitive action confirmation.
+        takeover_callback: Optional callback for takeover requests.
+
+    Example:
+        >>> from phone_agent import PhoneAgent
+        >>> from phone_agent.model import ModelConfig
+        >>>
+        >>> model_config = ModelConfig(base_url="http://localhost:8000/v1")
+        >>> agent = PhoneAgent(model_config)
+        >>> agent.run("Open WeChat and send a message to John")
+    """
+
+    def __init__(
+        self,
+        model_config: ModelConfig | None = None,
+        agent_config: AgentConfig | None = None,
+        confirmation_callback: Callable[[str], bool] | None = None,
+        takeover_callback: Callable[[str], None] | None = None,
+    ):
+        self.model_config = model_config or ModelConfig()
+        self.agent_config = agent_config or AgentConfig()
+
+        self.model_client = ModelClient(self.model_config)
+        self.action_handler = ActionHandler(
+            device_id=self.agent_config.device_id,
+            confirmation_callback=confirmation_callback,
+            takeover_callback=takeover_callback,
+        )
+
+        self._context: list[dict[str, Any]] = []
+        self._step_count = 0
+        self._current_task = ""
+        
+        # Initialize memory manager if enabled
+        self.memory_manager = None
+        if self.agent_config.enable_memory:
+            try:
+                from phone_agent.memory import MemoryManager
+                self.memory_manager = MemoryManager(
+                    storage_dir=self.agent_config.memory_dir,
+                    user_id=self.agent_config.user_id,
+                    enable_auto_extract=True,
+                )
+                if self.agent_config.verbose:
+                    print("🧠 个性化记忆系统已启用")
+            except Exception as e:
+                if self.agent_config.verbose:
+                    print(f"⚠️ 记忆系统初始化失败: {e}")
+
+    def run(self, task: str) -> str:
+        """
+        Run the agent to complete a task.
+
+        Args:
+            task: Natural language description of the task.
+
+        Returns:
+            Final message from the agent.
+        """
+        self._context = []
+        self._step_count = 0
+        self._current_task = task
+        
+        # Start memory tracking
+        if self.memory_manager:
+            self.memory_manager.start_task(task)
+
+        # First step with user prompt
+        result = self._execute_step(task, is_first=True)
+
+        if result.finished:
+            # Record successful task
+            if self.memory_manager:
+                self.memory_manager.end_task(
+                    success=result.success,
+                    result=result.message or "Task completed"
+                )
+            return result.message or "Task completed"
+
+        # Continue until finished or max steps reached
+        while self._step_count < self.agent_config.max_steps:
+            result = self._execute_step(is_first=False)
+
+            if result.finished:
+                # Record successful task
+                if self.memory_manager:
+                    self.memory_manager.end_task(
+                        success=result.success,
+                        result=result.message or "Task completed"
+                    )
+                return result.message or "Task completed"
+
+        # Record task timeout
+        if self.memory_manager:
+            self.memory_manager.end_task(success=False, result="Max steps reached")
+        
+        return "Max steps reached"
+
+    def step(self, task: str | None = None) -> StepResult:
+        """
+        Execute a single step of the agent.
+
+        Useful for manual control or debugging.
+
+        Args:
+            task: Task description (only needed for first step).
+
+        Returns:
+            StepResult with step details.
+        """
+        is_first = len(self._context) == 0
+
+        if is_first and not task:
+            raise ValueError("Task is required for the first step")
+
+        return self._execute_step(task, is_first)
+
+    def reset(self) -> None:
+        """Reset the agent state for a new task."""
+        self._context = []
+        self._step_count = 0
+
+    def _execute_step(
+        self, user_prompt: str | None = None, is_first: bool = False
+    ) -> StepResult:
+        """Execute a single step of the agent loop."""
+        self._step_count += 1
+
+        # Capture current screen state
+        device_factory = get_device_factory()
+        screenshot = device_factory.get_screenshot(self.agent_config.device_id)
+        current_app = device_factory.get_current_app(self.agent_config.device_id)
+
+        # Build messages
+        if is_first:
+            # Get personalized system prompt with memory context
+            system_prompt = self.agent_config.system_prompt
+            if self.memory_manager and user_prompt:
+                from phone_agent.memory.memory_manager import build_personalized_prompt
+                system_prompt = build_personalized_prompt(
+                    system_prompt, self.memory_manager, user_prompt
+                )
+            
+            self._context.append(
+                MessageBuilder.create_system_message(system_prompt)
+            )
+
+            screen_info = MessageBuilder.build_screen_info(current_app)
+            text_content = f"{user_prompt}\n\n{screen_info}"
+
+            self._context.append(
+                MessageBuilder.create_user_message(
+                    text=text_content, image_base64=screenshot.base64_data
+                )
+            )
+        else:
+            screen_info = MessageBuilder.build_screen_info(current_app)
+            text_content = f"** Screen Info **\n\n{screen_info}"
+
+            self._context.append(
+                MessageBuilder.create_user_message(
+                    text=text_content, image_base64=screenshot.base64_data
+                )
+            )
+
+        # Get model response
+        try:
+            msgs = get_messages(self.agent_config.lang)
+            print("\n" + "=" * 50)
+            print(f"💭 {msgs['thinking']}:")
+            print("-" * 50)
+            response = self.model_client.request(self._context)
+        except Exception as e:
+            if self.agent_config.verbose:
+                traceback.print_exc()
+            return StepResult(
+                success=False,
+                finished=True,
+                action=None,
+                thinking="",
+                message=f"Model error: {e}",
+            )
+
+        # Parse action from response
+        try:
+            action = parse_action(response.action)
+        except ValueError:
+            if self.agent_config.verbose:
+                traceback.print_exc()
+            action = finish(message=response.action)
+
+        if self.agent_config.verbose:
+            # Print thinking process
+            print("-" * 50)
+            print(f"🎯 {msgs['action']}:")
+            print(json.dumps(action, ensure_ascii=False, indent=2))
+            print("=" * 50 + "\n")
+
+        # Remove image from context to save space
+        self._context[-1] = MessageBuilder.remove_images_from_message(self._context[-1])
+
+        # Execute action
+        try:
+            result = self.action_handler.execute(
+                action, screenshot.width, screenshot.height
+            )
+        except Exception as e:
+            if self.agent_config.verbose:
+                traceback.print_exc()
+            result = self.action_handler.execute(
+                finish(message=str(e)), screenshot.width, screenshot.height
+            )
+
+        # Add assistant response to context
+        self._context.append(
+            MessageBuilder.create_assistant_message(
+                f"<think>{response.thinking}</think><answer>{response.action}</answer>"
+            )
+        )
+        
+        # Track step in memory
+        if self.memory_manager:
+            self.memory_manager.add_step(
+                thinking=response.thinking,
+                action=action,
+                screenshot_app=current_app,
+            )
+
+        # Check if finished
+        finished = action.get("_metadata") == "finish" or result.should_finish
+
+        if finished and self.agent_config.verbose:
+            msgs = get_messages(self.agent_config.lang)
+            print("\n" + "🎉 " + "=" * 48)
+            print(
+                f"✅ {msgs['task_completed']}: {result.message or action.get('message', msgs['done'])}"
+            )
+            print("=" * 50 + "\n")
+
+        return StepResult(
+            success=result.success,
+            finished=finished,
+            action=action,
+            thinking=response.thinking,
+            message=result.message or action.get("message"),
+        )
+
+    @property
+    def context(self) -> list[dict[str, Any]]:
+        """Get the current conversation context."""
+        return self._context.copy()
+
+    @property
+    def step_count(self) -> int:
+        """Get the current step count."""
+        return self._step_count
+    
+    # ==================== Memory Management Methods ====================
+    
+    def add_user_preference(
+        self, preference: str, category: str = "general", importance: float = 0.6
+    ):
+        """
+        Add a user preference to memory.
+        
+        Args:
+            preference: The preference description
+            category: Category (e.g., "app", "contact", "habit")
+            importance: Importance score (0-1)
+        
+        Example:
+            >>> agent.add_user_preference("喜欢使用深色模式", "ui")
+            >>> agent.add_user_preference("常用外卖平台是美团", "app")
+        """
+        if self.memory_manager:
+            self.memory_manager.add_user_preference(preference, category, importance)
+    
+    def add_user_correction(self, original_action: str, correction: str):
+        """
+        Record a user correction to help the agent learn.
+        
+        Args:
+            original_action: What the agent did
+            correction: What the user wanted
+        
+        Example:
+            >>> agent.add_user_correction("选择了第一个联系人", "应该选择名字完全匹配的联系人")
+        """
+        if self.memory_manager:
+            self.memory_manager.add_user_correction(original_action, correction)
+    
+    def get_user_summary(self) -> dict | None:
+        """
+        Get a summary of known user information.
+        
+        Returns:
+            Dictionary with contacts, apps, preferences, and recent tasks
+        """
+        if self.memory_manager:
+            return self.memory_manager.get_user_summary()
+        return None
+    
+    def get_memory_stats(self) -> dict | None:
+        """Get memory system statistics."""
+        if self.memory_manager:
+            return self.memory_manager.get_stats()
+        return None
+    
+    def clear_memories(self):
+        """Clear all memories for the current user."""
+        if self.memory_manager:
+            self.memory_manager.clear_all()
+            if self.agent_config.verbose:
+                print("🗑️ 所有记忆已清除")
+    
+    def export_memories(self) -> list[dict] | None:
+        """Export all memories for backup."""
+        if self.memory_manager:
+            return self.memory_manager.export_memories()
+        return None
+    
+    def import_memories(self, memories: list[dict]):
+        """Import memories from backup."""
+        if self.memory_manager:
+            self.memory_manager.import_memories(memories)
